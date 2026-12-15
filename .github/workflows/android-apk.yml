@@ -29,11 +29,11 @@ jobs:
 
       - name: Build web app
         env:
-          VITE_CLERK_PUBLISHABLE_KEY: ${{ secrets.VITE_CLERK_PUBLISHABLE_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VITE_CLERK_PUBLISHABLE_KEY: ${{ secrets.VITE_CLERK_PUBLISHABLE_KEY || vars.VITE_CLERK_PUBLISHABLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || vars.GEMINI_API_KEY }}
         run: |
           if [ -z "$VITE_CLERK_PUBLISHABLE_KEY" ]; then
-            echo "ERRO: Defina o secret VITE_CLERK_PUBLISHABLE_KEY em Settings > Secrets and variables > Actions."
+            echo "ERRO: Defina VITE_CLERK_PUBLISHABLE_KEY em Settings > Secrets and variables > Actions (aba Secrets ou Variables)."
             exit 1
           fi
           pnpm run build
