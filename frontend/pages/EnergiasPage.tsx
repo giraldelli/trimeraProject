@@ -2,9 +2,10 @@
 import React from 'react';
 import { Heart, Leaf, Ghost, Hammer, Star, Brain, Sun, Moon, Wand2, FlaskConical, Target, Crown, Zap, BookOpen } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
-import { MOCK_DATA } from '../constants';
+import { useContent } from '../context/ContentContext';
 
 export const EnergiasPage = () => {
+    const { lore } = useContent();
     const getIcon = (title: string) => {
         const lower = title.toLowerCase();
         if (lower.includes('vital')) return <Heart className="w-8 h-8" />;
@@ -32,7 +33,7 @@ export const EnergiasPage = () => {
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {MOCK_DATA.energias.map((eng, idx) => (
+                    {lore.energias.map((eng, idx) => (
                         <div key={idx} className="bg-[#FDFBF7] p-8 rounded-sm shadow-xl hover:shadow-2xl transition-all duration-300 border-double border-4 border-trimera-gold/30 hover:border-trimera-gold relative group overflow-hidden">
                             {/* Decorative corner */}
                             <div className="absolute top-0 right-0 w-12 h-12 bg-trimera-stoneDark/20 -rotate-45 transform translate-x-6 -translate-y-6"></div>

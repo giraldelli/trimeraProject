@@ -4,9 +4,10 @@ import { Map as IconeMapa, Move as IconeMover, Globe as IconeGlobo, Castle as Ic
 import { SectionHeader } from '../components/SectionHeader';
 import { MapViewer } from '../components/MapViewer';
 import { ContentCard } from '../components/ContentCard';
-import { MOCK_DATA } from '../constants';
+import { useContent } from '../context/ContentContext';
 
 export const ReinosRegioesPage: React.FC = () => {
+    const { lore } = useContent();
     const localizacao = useLocation();
 
     const executarRolagemPara = (idSecao: string) => {
@@ -89,7 +90,7 @@ export const ReinosRegioesPage: React.FC = () => {
                             <h3 className="font-title text-2xl text-trimera-forest mb-4 inline-block">
                                 Continentes Conhecidos
                             </h3>
-                            {MOCK_DATA.regioes?.map((regiao, indice) => (
+                            {lore.regioes?.map((regiao, indice) => (
                                 <div key={indice} className="bg-white p-6 rounded-xl border border-trimera-stoneDark hover:border-trimera-gold shadow-md hover:shadow-lg transition-all group">
                                     <h4 className="font-title text-xl text-trimera-forest mb-2 flex items-center gap-2">
                                         <IconeGlobo size={18} className="text-trimera-gold" />
@@ -100,7 +101,7 @@ export const ReinosRegioesPage: React.FC = () => {
                                     </p>
                                 </div>
                             ))}
-                            {(!MOCK_DATA.regioes || MOCK_DATA.regioes.length === 0) && (
+                            {(!lore.regioes || lore.regioes.length === 0) && (
                                 <div className="p-6 text-center italic opacity-60">Nenhum continente mapeado ainda.</div>
                             )}
                         </div>
@@ -125,12 +126,12 @@ export const ReinosRegioesPage: React.FC = () => {
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {MOCK_DATA.reinos?.map((reino, indice) => (
+                        {lore.reinos?.map((reino, indice) => (
                             <ContentCard key={indice} title={reino.title}>
                                 {reino.description}
                             </ContentCard>
                         ))}
-                        {(!MOCK_DATA.reinos || MOCK_DATA.reinos.length === 0) && (
+                        {(!lore.reinos || lore.reinos.length === 0) && (
                             <div className="p-6 col-span-full text-center italic opacity-60">Nenhum reino registrado ainda.</div>
                         )}
                         {/* Card do Pergaminho Corroído para manter a estética */}

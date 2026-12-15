@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Users, Crown, Sparkles, Trophy, BookOpen, Zap, Flame, Shield } from 'lucide-react';
+import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/react';
+import { Menu, X, ChevronDown, Users, Crown, Sparkles, Trophy, BookOpen, Zap, Flame, Shield, ShieldAlert } from 'lucide-react';
 import { NAV_ITEMS } from '../constants';
 import { NavItem } from '../types';
+import { useIsAdmin } from '../hooks/useIsAdmin';
 
 export const Navbar: React.FC = () => {
+    const { isAdmin } = useIsAdmin();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     
@@ -251,6 +254,49 @@ export const Navbar: React.FC = () => {
                     {/* Right Desktop Nav */}
                     <div className="hidden lg:flex flex-1 justify-start items-center gap-1 pl-8">
                         {rightNavItems.map(renderizarItemNavegacao)}
+
+                        {/* Controles de Autenticação Clerk */}
+                        <div className="ml-auto flex items-center gap-2 pl-4">
+                            <Show when="signed-out">
+                                <SignInButton mode="modal">
+                                    <button className="font-ui font-bold text-xs tracking-widest uppercase px-4 py-2 rounded-md border border-trimera-gold/50 text-trimera-stone hover:text-trimera-gold hover:border-trimera-gold transition-all whitespace-nowrap">
+                                        Entrar
+                                    </button>
+                                </SignInButton>
+                                <SignUpButton mode="modal">
+                                    <button className="font-ui font-bold text-xs tracking-widest uppercase px-4 py-2 rounded-md bg-trimera-gold text-trimera-forest hover:bg-trimera-goldHover transition-all whitespace-nowrap shadow-md">
+                                        Cadastrar
+                                    </button>
+                                </SignUpButton>
+                            </Show>
+                            <Show when="signed-in">
+                                {isAdmin && (
+                                    <Link
+                                        to="/admin"
+                                        className="font-ui font-bold text-xs tracking-widest uppercase px-3 py-2 rounded-md bg-trimera-gold/20 border border-trimera-gold/50 text-trimera-gold hover:bg-trimera-gold hover:text-trimera-forest transition-all whitespace-nowrap inline-flex items-center gap-1.5"
+                                    >
+                                        <ShieldAlert size={14} /> Admin
+                                    </Link>
+                                )}
+                                <UserButton />
+                            </Show>
+                        </div>
+                    </div>
+
+                    {/* Mobile User Button (canto direito quando autenticado) */}
+                    <div className="lg:hidden absolute right-6 flex items-center">
+                        <Show when="signed-in">
+                            {isAdmin && (
+                                <Link
+                                    to="/admin"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="font-ui font-bold text-sm tracking-widest uppercase px-6 py-3 rounded-xl bg-trimera-gold text-trimera-forest inline-flex items-center gap-2"
+                                >
+                                    <ShieldAlert size={16} /> Painel Admin
+                                </Link>
+                            )}
+                            <UserButton />
+                        </Show>
                     </div>
 
                 </nav>
@@ -387,6 +433,40 @@ export const Navbar: React.FC = () => {
                             </Link>
                         );
                     })}
+
+                    {/* Controles de Autenticação Mobile */}
+                    <div className="pt-4 flex flex-col items-center gap-4">
+                        <Show when="signed-out">
+                            <SignInButton mode="modal">
+                                <button
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="font-ui font-bold text-sm tracking-widest uppercase px-8 py-3 rounded-xl border border-trimera-gold text-trimera-stone hover:text-trimera-gold transition-all"
+                                >
+                                    Entrar
+                                </button>
+                            </SignInButton>
+                            <SignUpButton mode="modal">
+                                <button
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="font-ui font-bold text-sm tracking-widest uppercase px-8 py-3 rounded-xl bg-trimera-gold text-trimera-forest hover:bg-trimera-goldHover transition-all shadow-lg"
+                                >
+                                    Cadastrar
+                                </button>
+                            </SignUpButton>
+                        </Show>
+                        <Show when="signed-in">
+                            {isAdmin && (
+                                <Link
+                                    to="/admin"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="font-ui font-bold text-sm tracking-widest uppercase px-6 py-3 rounded-xl bg-trimera-gold text-trimera-forest inline-flex items-center gap-2"
+                                >
+                                    <ShieldAlert size={16} /> Painel Admin
+                                </Link>
+                            )}
+                            <UserButton />
+                        </Show>
+                    </div>
                 </div>
             )}
         </>

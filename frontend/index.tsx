@@ -1,6 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { ClerkProvider } from '@clerk/react';
+import { ContentProvider } from './context/ContentContext';
 import App from './App';
+
+const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+if (!publishableKey) {
+  throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY in environment");
+}
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -10,6 +17,10 @@ if (!rootElement) {
 const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
-    <App />
+    <ClerkProvider publishableKey={publishableKey}>
+      <ContentProvider>
+        <App />
+      </ContentProvider>
+    </ClerkProvider>
   </React.StrictMode>
 );

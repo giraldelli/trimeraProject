@@ -3,7 +3,7 @@ import { HashRouter, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { LandingPage } from './pages/LandingPage';
 import { HistoriasPage } from './pages/HistoriasPage';
-import { HistoriaJoelGinaPage } from './pages/HistoriaJoelGinaPage';
+import { HistoriaDetalhePage } from './pages/HistoriaDetalhePage';
 import { DeusesPage } from './pages/DeusesPage';
 import { EnergiasPage } from './pages/EnergiasPage';
 import { ReinosRegioesPage } from './pages/ReinosRegioesPage';
@@ -14,6 +14,13 @@ import { LendariosPage } from './pages/LendariosPage';
 import { PoderesPage } from './pages/PoderesPage';
 import { TatuagensPage } from './pages/TatuagensPage';
 import { EspecializacoesPage } from './pages/EspecializacoesPage';
+import { AdminPage } from './pages/AdminPage';
+import { useContent } from './context/ContentContext';
+
+const EntidadesRoute: React.FC = () => {
+  const { lore } = useContent();
+  return <GenericPage title="Entidades" bg="bg-trimera-stone" items={lore.entidades} />;
+};
 
 const App: React.FC = () => {
   return (
@@ -22,12 +29,12 @@ const App: React.FC = () => {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/historias" element={<HistoriasPage />} />
-          <Route path="/historias/joel-e-gina" element={<HistoriaJoelGinaPage />} />
+          <Route path="/historias/:storyId" element={<HistoriaDetalhePage />} />
           <Route path="/historia" element={<HistoriasPage />} />
           <Route path="/civilizacao" element={<HistoriasPage />} />
           <Route path="/deuses" element={<DeusesPage />} />
           <Route path="/energias" element={<EnergiasPage />} />
-          <Route path="/entidades" element={<GenericPage title="Entidades" bg="bg-trimera-stone" items={[]} />} />
+          <Route path="/entidades" element={<EntidadesRoute />} />
           <Route path="/personagens" element={<PersonagensPage />} />
           <Route path="/reinos-e-regioes" element={<ReinosRegioesPage />} />
           <Route path="/reinos" element={<ReinosRegioesPage />} />
@@ -37,6 +44,7 @@ const App: React.FC = () => {
           <Route path="/poderes" element={<PoderesPage />} />
           <Route path="/tatuagens" element={<TatuagensPage />} />
           <Route path="/especializacoes" element={<EspecializacoesPage />} />
+          <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </Layout>
     </HashRouter>

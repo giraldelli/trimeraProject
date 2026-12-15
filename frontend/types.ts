@@ -1,5 +1,26 @@
 
-export type Page = 'home' | 'civilizacao' | 'historias' | 'historia' | 'deuses' | 'energias' | 'entidades' | 'personagens' | 'reinos' | 'regioes' | 'racas' | 'reinos-e-regioes' | 'lendarios' | 'poderes' | 'tatuagens' | 'especializacoes';
+export type Page = 'home' | 'civilizacao' | 'historias' | 'historia' | 'deuses' | 'energias' | 'entidades' | 'personagens' | 'reinos' | 'regioes' | 'racas' | 'reinos-e-regioes' | 'lendarios' | 'poderes' | 'tatuagens' | 'especializacoes' | 'admin';
+
+export type LoreCategory =
+  | 'civilizacao'
+  | 'deuses'
+  | 'energias'
+  | 'entidades'
+  | 'reinos'
+  | 'regioes'
+  | 'racas';
+
+export interface StoryEntry {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  readTime: string;
+  summary: string;
+  content: string;
+  tags: string[];
+  featured?: boolean;
+}
 
 export interface NavItem {
   id: Page;

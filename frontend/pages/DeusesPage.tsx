@@ -2,9 +2,12 @@
 import React from 'react';
 import { Crown, Sparkles } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
-import { MOCK_DATA } from '../constants';
+import { useContent } from '../context/ContentContext';
 
-export const DeusesPage = () => (
+export const DeusesPage = () => {
+    const { lore } = useContent();
+
+    return (
     <div className="min-h-screen bg-trimera-forest pt-52 pb-32 px-6 relative overflow-hidden page-transition">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')] opacity-10"></div>
         <div className="max-w-6xl mx-auto relative z-10">
@@ -46,7 +49,7 @@ export const DeusesPage = () => (
                 </div>
 
                 {/* Regular Gods */}
-                {MOCK_DATA.deuses.map((deus, idx) => (
+                {lore.deuses.map((deus, idx) => (
                     <div key={idx} className="group relative bg-trimera-forestLight/30 border border-trimera-gold/20 p-10 rounded-xl hover:bg-trimera-forestLight/50 transition-all duration-500">
                         <div className="flex items-start gap-6">
                             <div className="shrink-0 w-16 h-16 bg-trimera-gold rounded-lg flex items-center justify-center font-title text-4xl text-trimera-forest shadow-lg group-hover:scale-110 transition-transform">
@@ -65,4 +68,5 @@ export const DeusesPage = () => (
             </div>
         </div>
     </div>
-);
+    );
+};

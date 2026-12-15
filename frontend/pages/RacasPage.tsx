@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Fingerprint, ChevronDown, ChevronUp, Scroll, Sparkles } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
-import { MOCK_DATA } from '../constants';
+import { useContent } from '../context/ContentContext';
 
 export const RacasPage: React.FC = () => {
+    const { lore } = useContent();
     const [idsExpandidos, setIdsExpandidos] = useState<Record<number, boolean>>({});
 
     const executarAlternarExpansao = (indice: number) => {
@@ -13,8 +14,8 @@ export const RacasPage: React.FC = () => {
         }));
     };
 
-    const primogenito = MOCK_DATA.racas?.find(r => r.title === 'Primogênitos');
-    const outrasRacas = MOCK_DATA.racas?.filter(r => r.title !== 'Primogênitos') || [];
+    const primogenito = lore.racas?.find(r => r.title === 'Primogênitos');
+    const outrasRacas = lore.racas?.filter(r => r.title !== 'Primogênitos') || [];
 
     return (
         <div className="min-h-screen bg-trimera-stone bg-noise pt-52 pb-32 px-6 page-transition">

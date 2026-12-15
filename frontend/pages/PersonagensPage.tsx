@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { User, Search, X, Brain, Sword, Sparkles, Shield, Crosshair, ScrollText, ArrowRight } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
-import { MOCK_CHARACTERS } from '../constants';
+import { useContent } from '../context/ContentContext';
 import { CharacterEntry, CharacterAttributes } from '../types';
 
 const AttributeBar: React.FC<{ label: string; value: number; icon: React.ReactNode }> = ({ label, value, icon }) => (
@@ -168,10 +168,11 @@ const CharacterModal: React.FC<{ character: CharacterEntry; onClose: () => void 
 };
 
 export const PersonagensPage = () => {
+    const { characters } = useContent();
     const [selectedCharacter, setSelectedCharacter] = useState<CharacterEntry | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
 
-    const filteredCharacters = MOCK_CHARACTERS.filter(char =>
+    const filteredCharacters = characters.filter(char =>
         char.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         char.role.toLowerCase().includes(searchTerm.toLowerCase())
     );
