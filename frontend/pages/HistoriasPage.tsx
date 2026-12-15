@@ -1,14 +1,12 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { 
     BookOpen as IconeLivro, 
     FlaskConical as IconePocao, 
     ArrowRight as IconeSetaDireita, 
     Sparkles as IconeBrilho,
-    Scroll as IconePergaminho,
     Globe as IconeGlobo,
-    Clock as IconeRelogio,
-    Shield as IconeEscudo
+    Clock as IconeRelogio
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
 import { ContentCard } from '../components/ContentCard';

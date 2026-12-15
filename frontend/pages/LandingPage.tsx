@@ -11,8 +11,8 @@ export const LandingPage = () => {
                 {/* Background Image with Overlay */}
                 <div className="absolute inset-0 z-0">
                     <img
-                        src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2568&auto=format&fit=crop"
-                        alt="Ancient Forest"
+                        src="/hero-bg.jpg"
+                        alt="Paisagem de Trimera"
                         className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-trimera-forest/60 mix-blend-multiply"></div>

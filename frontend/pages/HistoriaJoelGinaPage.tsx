@@ -2,15 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
     ArrowLeft as IconeVoltar, 
-    BookOpen as IconeLivro, 
     FlaskConical as IconePocao, 
     Skull as IconeVeneno, 
     ShieldAlert as IconeEscudoAlerta, 
     Zap as IconeRaio, 
     Sparkles as IconeBrilho,
     AlertTriangle as IconePerigo, 
-    Scroll as IconePergaminho,
-    CheckCircle2 as IconeSucesso
+    Scroll as IconePergaminho
 } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
 import { ContentCard } from '../components/ContentCard';

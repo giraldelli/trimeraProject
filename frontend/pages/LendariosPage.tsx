@@ -5,17 +5,55 @@ import { ContentCard } from '../components/ContentCard';
 
 export const LendariosPage: React.FC = () => {
     return (
-        <div className="min-h-screen bg-trimera-stone bg-noise pt-52 pb-32 px-6 page-transition">
-            <div className="max-w-6xl mx-auto">
+        <div className="relative min-h-screen bg-[#0f170f] pt-52 pb-32 px-6 page-transition overflow-hidden">
+            {/* Imagem de Fundo Proporcional (mantém resolução nativa de 1024x576 sem pixelação) */}
+            <div className="fixed inset-0 z-0 pointer-events-none flex items-start justify-center bg-[#0f170f]">
+                <div className="relative w-full max-w-[1024px] aspect-video mt-16 md:mt-20">
+                    <img
+                        src="/lendarios-bg.jpg"
+                        alt="Guerreiros Lendários de Trimera"
+                        className="w-full h-full object-cover object-center opacity-80"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#0f170f]/65 via-black/25 to-[#0f170f]"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#0f170f] via-transparent to-[#0f170f]"></div>
+                </div>
+
+                {/* Guerreiro Solo na lateral esquerda inferior (resolução nativa 601x1024 sem upscaling) */}
+                <div className="absolute bottom-0 left-0 w-[220px] sm:w-[280px] lg:w-[360px] xl:w-[420px] aspect-[601/1024]">
+                    <img
+                        src="/lendarios-guerreiro-bg.jpg"
+                        alt="Guerreiro Lendário Solitário"
+                        className="w-full h-full object-cover object-top opacity-40 md:opacity-65"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0f170f] via-transparent to-[#0f170f]"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0f170f]"></div>
+                    <div className="absolute inset-0 bg-gradient-to-l from-[#0f170f]/20 via-transparent to-[#0f170f]/60"></div>
+                </div>
+
+                {/* Guerreiro com Martelo na lateral direita (deslocado para fora do card para exibir armadura e capacete) */}
+                <div className="absolute bottom-0 -right-16 sm:-right-24 md:-right-28 lg:-right-36 xl:-right-40 w-[340px] sm:w-[440px] md:w-[560px] lg:w-[680px] xl:w-[768px] aspect-[3/4]">
+                    <img
+                        src="/lendarios-martelo-bg.jpg"
+                        alt="Guerreiro Lendário com Martelo"
+                        className="w-full h-full object-cover object-top opacity-55 md:opacity-80"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0f170f] via-transparent to-[#0f170f]"></div>
+                    <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#0f170f]/85"></div>
+                </div>
+            </div>
+
+            <div className="relative z-10 max-w-6xl mx-auto">
                 <SectionHeader
                     title="Lendários"
                     subtitle="Os sobreviventes das profundezas e masmorras ancestrais de Trimera."
                     icon={<IconeTrofeu className="w-8 h-8" />}
+                    titleColor="text-trimera-gold drop-shadow-lg"
+                    subtitleColor="text-trimera-stone/90 drop-shadow-md"
                 />
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
                     {/* Bloco de Lore Principal */}
-                    <div className="lg:col-span-3 bg-trimera-forest text-trimera-stone p-12 rounded-2xl shadow-2xl relative overflow-hidden border border-trimera-forestLight/20">
+                    <div className="lg:col-span-3 bg-trimera-forest/90 backdrop-blur-sm text-trimera-stone p-12 rounded-2xl shadow-2xl relative overflow-hidden border border-trimera-gold/25">
                         <div className="absolute top-0 right-0 w-96 h-96 bg-trimera-gold/5 rounded-full blur-3xl -mr-48 -mt-48 pointer-events-none"></div>
                         <h2 className="font-title text-4xl text-trimera-gold mb-8 relative z-10">O Título Lendário</h2>
                         <div className="font-body text-lg leading-relaxed gap-12 text-justify relative z-10 text-trimera-stone/90 space-y-6">
