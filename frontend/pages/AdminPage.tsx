@@ -123,11 +123,11 @@ export const AdminPage: React.FC = () => {
           </div>
           <h1 className="font-title text-4xl text-trimera-gold">Acesso Restrito ao Admin</h1>
           <p className="font-body text-lg text-trimera-stone/85 leading-relaxed">
-            Apenas o administrador autorizado (<span className="text-trimera-gold font-semibold">{ADMIN_EMAIL}</span>) pode adicionar, editar ou remover histórias, personagens e demais conteúdos.
+            Apenas a conta administradora (<span className="text-trimera-gold font-semibold">{ADMIN_EMAIL}</span>) possui permissão para adicionar, editar ou remover histórias e conteúdos. Todos os demais usuários possuem acesso apenas para leitura.
           </p>
           {isSignedIn && userEmail && (
-            <p className="text-sm font-ui text-red-300 bg-red-950/50 border border-red-400/30 rounded-lg px-4 py-2 inline-block">
-              Sessão atual: {userEmail} (sem permissão de administrador)
+            <p className="text-sm font-ui text-amber-200 bg-amber-950/50 border border-amber-400/30 rounded-lg px-4 py-2 inline-block">
+              Sessão atual: {userEmail} — Permissão: Apenas leitura
             </p>
           )}
           {!isSignedIn && (
