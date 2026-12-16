@@ -33,18 +33,19 @@ export const LoreKeeper: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-trimera-forest text-trimera-gold border border-trimera-gold/30 p-4 rounded-full shadow-2xl hover:scale-110 hover:bg-trimera-forestLight transition-all duration-300 group"
+          aria-label="Abrir Grimório"
+          className="bg-trimera-forest text-trimera-gold border border-trimera-gold/40 p-3 sm:p-4 rounded-full shadow-2xl hover:scale-110 hover:bg-trimera-forestLight transition-all duration-300 group"
         >
-          <Book className="w-8 h-8 group-hover:rotate-12 transition-transform" />
+          <Book className="w-6 h-6 sm:w-8 sm:h-8 group-hover:rotate-12 transition-transform" />
         </button>
       )}
 
       {isOpen && (
-        <div className="bg-trimera-stone border border-trimera-stoneDark rounded-2xl shadow-2xl w-80 md:w-96 h-[500px] flex flex-col overflow-hidden animate-in slide-in-from-bottom-10 duration-300">
+        <div className="bg-trimera-stone border border-trimera-stoneDark rounded-2xl shadow-2xl w-[calc(100vw-2rem)] sm:w-96 h-[70dvh] max-h-[500px] flex flex-col overflow-hidden animate-in slide-in-from-bottom-10 duration-300">
           {/* Header */}
           <div className="bg-trimera-forest p-4 flex justify-between items-center border-b border-trimera-gold/20">
             <h3 className="font-title text-xl text-trimera-stone tracking-wider flex items-center gap-2">

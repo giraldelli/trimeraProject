@@ -217,23 +217,26 @@ export const Navbar: React.FC = () => {
 
     return (
         <>
-            <div className={`fixed z-40 transition-all duration-500 ease-in-out w-full flex justify-center ${isScrolled ? 'top-4 px-4' : 'top-0 px-0'
+            <div className={`fixed z-40 transition-all duration-500 ease-in-out w-full flex justify-center ${isScrolled ? 'top-2 sm:top-4 px-3 sm:px-4' : 'top-0 px-0'
                 }`}>
                 <nav className={`
-          w-full transition-all duration-500 flex items-center px-6 lg:px-12 relative
+          w-full transition-all duration-500 flex items-center justify-between px-4 sm:px-6 lg:px-12 relative
           ${isScrolled
-                        ? 'max-w-7xl rounded-2xl bg-trimera-forest/95 backdrop-blur-md shadow-2xl h-24 border border-white/10'
-                        : 'h-40 bg-gradient-to-b from-black/80 to-transparent'
+                        ? 'max-w-7xl rounded-2xl bg-trimera-forest/95 backdrop-blur-md shadow-2xl h-16 sm:h-20 lg:h-24 border border-white/10'
+                        : 'h-20 sm:h-28 lg:h-40 bg-gradient-to-b from-black/85 via-black/45 to-transparent'
                     }
         `}>
 
-                    {/* Mobile Menu Button */}
-                    <button
-                        className="lg:hidden absolute left-6 text-trimera-gold hover:text-white transition-colors z-50"
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    >
-                        {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-                    </button>
+                    {/* Mobile Menu Button (simétrico à esquerda) */}
+                    <div className="lg:hidden w-12 flex items-center justify-start z-50">
+                        <button
+                            className="p-2 -ml-2 text-trimera-gold hover:text-white transition-colors"
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                            aria-label="Abrir menu"
+                        >
+                            {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+                        </button>
+                    </div>
 
                     {/* Left Desktop Nav */}
                     <div className="hidden lg:flex flex-1 justify-end items-center gap-1 pr-8">
@@ -246,7 +249,7 @@ export const Navbar: React.FC = () => {
                             <img
                                 src="https://i.imgur.com/873qBsT.png"
                                 alt="Trimera Universe"
-                                className={`transition-all duration-500 object-contain drop-shadow-lg group-hover:drop-shadow-2xl ${isScrolled ? 'h-20' : 'h-32'}`}
+                                className={`transition-all duration-500 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.7)] group-hover:drop-shadow-2xl ${isScrolled ? 'h-12 sm:h-16 lg:h-20' : 'h-16 sm:h-24 lg:h-32'}`}
                             />
                         </Link>
                     </div>
@@ -283,18 +286,9 @@ export const Navbar: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* Mobile User Button (canto direito quando autenticado) */}
-                    <div className="lg:hidden absolute right-6 flex items-center">
+                    {/* Mobile User Button (simétrico à direita) */}
+                    <div className="lg:hidden w-12 flex items-center justify-end z-50">
                         <Show when="signed-in">
-                            {isAdmin && (
-                                <Link
-                                    to="/admin"
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className="font-ui font-bold text-sm tracking-widest uppercase px-6 py-3 rounded-xl bg-trimera-gold text-trimera-forest inline-flex items-center gap-2"
-                                >
-                                    <ShieldAlert size={16} /> Painel Admin
-                                </Link>
-                            )}
                             <UserButton />
                         </Show>
                     </div>
@@ -304,16 +298,17 @@ export const Navbar: React.FC = () => {
 
             {/* Mobile Menu Overlay */}
             {isMobileMenuOpen && (
-                <div className="fixed inset-0 z-50 bg-trimera-forest/98 backdrop-blur-xl flex flex-col items-center justify-center space-y-8 overflow-y-auto py-12 animate-in fade-in duration-200">
+                <div className="fixed inset-0 z-50 bg-trimera-forest/98 backdrop-blur-xl flex flex-col items-center justify-start pt-16 pb-12 px-6 space-y-5 overflow-y-auto animate-in fade-in duration-200">
                     <button
-                        className="absolute top-6 right-6 text-white/50 hover:text-white"
+                        className="fixed top-5 right-5 z-[60] p-2 text-white/70 hover:text-white bg-black/25 rounded-full"
                         onClick={() => setIsMobileMenuOpen(false)}
+                        aria-label="Fechar menu"
                     >
-                        <X size={32} />
+                        <X size={28} />
                     </button>
 
                     {/* Logo in Mobile Menu */}
-                    <img src="https://i.imgur.com/873qBsT.png" alt="Trimera" className="h-24 mb-4 opacity-80" />
+                    <img src="https://i.imgur.com/873qBsT.png" alt="Trimera" className="h-20 mb-2 opacity-90 flex-shrink-0" />
 
                     {NAV_ITEMS.map((item) => {
                         // Personagens mobile accordion

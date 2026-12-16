@@ -31,7 +31,7 @@ export const ReinosRegioesPage: React.FC = () => {
     }, [localizacao]);
 
     return (
-        <div className="min-h-screen bg-[#EBE9E4] bg-noise pt-52 pb-32 px-6 page-transition">
+        <div className="min-h-screen bg-[#EBE9E4] bg-noise pt-28 sm:pt-36 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 page-transition">
             <div className="max-w-7xl mx-auto">
                 {/* Cabeçalho Unificado */}
                 <SectionHeader

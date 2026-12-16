@@ -108,7 +108,7 @@ export const AdminPage: React.FC = () => {
 
   if (!isLoaded) {
     return (
-      <div className="min-h-screen bg-trimera-stone bg-noise pt-52 pb-32 px-6 flex items-center justify-center">
+      <div className="min-h-screen bg-trimera-stone bg-noise pt-28 sm:pt-36 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 flex items-center justify-center">
         <p className="font-title text-2xl text-trimera-forest">Verificando permissões...</p>
       </div>
     );
@@ -116,7 +116,7 @@ export const AdminPage: React.FC = () => {
 
   if (!isSignedIn || !isAdmin) {
     return (
-      <div className="min-h-screen bg-trimera-stone bg-noise pt-52 pb-32 px-6 page-transition">
+      <div className="min-h-screen bg-trimera-stone bg-noise pt-28 sm:pt-36 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 page-transition">
         <div className="max-w-2xl mx-auto bg-trimera-forest text-trimera-stone p-10 md:p-14 rounded-2xl shadow-2xl border border-trimera-gold/40 text-center space-y-6">
           <div className="w-20 h-20 mx-auto rounded-full bg-trimera-gold/15 border border-trimera-gold flex items-center justify-center text-trimera-gold">
             <Lock size={36} />
@@ -335,7 +335,7 @@ export const AdminPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-trimera-stone bg-noise pt-48 pb-32 px-6 page-transition">
+    <div className="min-h-screen bg-trimera-stone bg-noise pt-28 sm:pt-36 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 page-transition">
       <div className="max-w-6xl mx-auto space-y-10">
         <SectionHeader
           title="Painel do Administrador"

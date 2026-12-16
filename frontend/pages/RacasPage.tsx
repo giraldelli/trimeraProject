@@ -18,7 +18,7 @@ export const RacasPage: React.FC = () => {
     const outrasRacas = lore.racas?.filter(r => r.title !== 'Primogênitos') || [];
 
     return (
-        <div className="min-h-screen bg-trimera-stone bg-noise pt-52 pb-32 px-6 page-transition">
+        <div className="min-h-screen bg-trimera-stone bg-noise pt-28 sm:pt-36 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 page-transition">
             <div className="max-w-6xl mx-auto">
                 <SectionHeader
                     title="Raças de Trimera"

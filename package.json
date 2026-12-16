@@ -14,6 +14,7 @@
     "@capacitor/core": "^7.6.11",
     "@clerk/react": "^6.22.2",
     "@google/genai": "^1.33.0",
+    "langsmith": "^0.15.0",
     "lucide-react": "^0.561.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",

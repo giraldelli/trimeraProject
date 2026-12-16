@@ -1,36 +1,30 @@
-import { GoogleGenAI } from "@google/genai";
+const apiBaseUrl = (import.meta.env.VITE_GRIMORIO_API_URL || '').replace(/\/+$/, '');
+const grimorioEndpoint = apiBaseUrl ? `${apiBaseUrl}/api/grimorio` : '/api/grimorio';
 
-const apiKey = process.env.API_KEY || '';
-const ai = new GoogleGenAI({ apiKey });
+interface GrimorioApiResponse {
+  text?: string;
+  error?: string;
+}
 
 export const generateLoreResponse = async (prompt: string): Promise<string> => {
   try {
-    const modelId = 'gemini-2.5-flash';
-    
-    const systemInstruction = `
-      Você é o Guardião do Grimório de Trimera Universe, um universo de fantasia épica.
-      O universo tem uma estética grega antiga, mapas desgastados e magia profunda.
-      Responda sempre como um velho sábio bibliotecário, usando linguagem arcaica e mística, mas clara.
-      
-      Sobre o mundo:
-      - Cores quentes (laranja, dourado) representam o poder divino.
-      - Existem 7 grandes domínios: Civilização, Deuses, Energias, Entidades, Personagens, Reinos, Regiões.
-      
-      Se o usuário perguntar algo que você não sabe, invente um detalhe plausível que se encaixe na fantasia épica de Trimera.
-      Mantenha as respostas curtas (máximo 3 parágrafos).
-    `;
-
-    const response = await ai.models.generateContent({
-      model: modelId,
-      contents: prompt,
-      config: {
-        systemInstruction: systemInstruction,
-      }
+    const response = await fetch(grimorioEndpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ prompt }),
     });
 
-    return response.text || "O Grimório está silencioso... tente novamente mais tarde.";
+    const data = (await response.json()) as GrimorioApiResponse;
+
+    if (!response.ok) {
+      return data.error || 'As energias místicas estão instáveis. Não consigo acessar o conhecimento agora.';
+    }
+
+    return data.text || 'O Grimório está silencioso... tente novamente mais tarde.';
   } catch (error) {
-    console.error("Gemini API Error:", error);
-    return "As energias místicas estão instáveis. Não consigo acessar o conhecimento agora.";
+    console.error('Grimório API Error:', error);
+    return 'As energias místicas estão instáveis. Não consigo acessar o conhecimento agora.';
   }
 };

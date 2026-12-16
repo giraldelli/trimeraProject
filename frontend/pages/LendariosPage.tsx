@@ -5,7 +5,7 @@ import { ContentCard } from '../components/ContentCard';
 
 export const LendariosPage: React.FC = () => {
     return (
-        <div className="relative min-h-screen bg-[#0f170f] pt-52 pb-32 px-6 page-transition overflow-hidden">
+        <div className="relative min-h-screen bg-[#0f170f] pt-28 sm:pt-36 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 page-transition overflow-hidden">
             {/* Imagem de Fundo Proporcional (mantém resolução nativa de 1024x576 sem pixelação) */}
             <div className="fixed inset-0 z-0 pointer-events-none flex items-start justify-center bg-[#0f170f]">
                 <div className="relative w-full max-w-[1024px] aspect-video mt-16 md:mt-20">

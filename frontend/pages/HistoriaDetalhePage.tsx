@@ -17,7 +17,7 @@ export const HistoriaDetalhePage: React.FC = () => {
 
   if (!story) {
     return (
-      <div className="min-h-screen bg-trimera-stone bg-noise pt-48 pb-32 px-6 page-transition">
+      <div className="min-h-screen bg-trimera-stone bg-noise pt-28 sm:pt-36 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 page-transition">
         <div className="max-w-3xl mx-auto text-center space-y-6 bg-white p-12 rounded-2xl border border-trimera-stoneDark shadow-xl">
           <h1 className="font-title text-4xl text-trimera-forest">História não encontrada</h1>
           <p className="font-body text-lg text-trimera-textMain/75">
@@ -40,7 +40,7 @@ export const HistoriaDetalhePage: React.FC = () => {
     .filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-trimera-stone bg-noise pt-44 pb-32 px-6 page-transition">
+    <div className="min-h-screen bg-trimera-stone bg-noise pt-28 sm:pt-36 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 page-transition">
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
           <Link

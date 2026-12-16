@@ -8,7 +8,7 @@ export const DeusesPage = () => {
     const { lore } = useContent();
 
     return (
-    <div className="min-h-screen bg-trimera-forest pt-52 pb-32 px-6 relative overflow-hidden page-transition">
+    <div className="min-h-screen bg-trimera-forest pt-28 sm:pt-36 lg:pt-48 pb-24 sm:pb-32 px-4 sm:px-6 relative overflow-hidden page-transition">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')] opacity-10"></div>
         <div className="max-w-6xl mx-auto relative z-10">
             <SectionHeader
