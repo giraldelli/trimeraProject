@@ -1,9 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { X, Send, Sparkles, Book, Scroll } from 'lucide-react';
 import { generateLoreResponse } from '../services/geminiService';
+import { useContent } from '../context/ContentContext';
 import { ChatMessage } from '../types';
 
 export const LoreKeeper: React.FC = () => {
+  const { characters, stories, lore } = useContent();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -26,7 +28,7 @@ export const LoreKeeper: React.FC = () => {
     setInput('');
     setIsLoading(true);
 
-    const responseText = await generateLoreResponse(input);
+    const responseText = await generateLoreResponse(input, { characters, stories, lore });
     
     setMessages(prev => [...prev, { role: 'model', text: responseText }]);
     setIsLoading(false);
@@ -84,19 +86,20 @@ export const LoreKeeper: React.FC = () => {
           </div>
 
           {/* Input */}
-          <div className="p-3 bg-white border-t border-trimera-stoneDark flex gap-2">
+          <div className="p-3 bg-white border-t border-trimera-stoneDark flex items-center gap-2">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSend()}
               placeholder="Pergunte ao grimório..."
-              className="flex-1 bg-trimera-stone/50 border border-trimera-stoneDark rounded-lg px-4 py-2 font-body text-lg focus:outline-none focus:border-trimera-gold focus:bg-white transition-all text-trimera-textMain placeholder:text-trimera-textMain/40"
+              className="flex-1 min-w-0 bg-trimera-stone/50 border border-trimera-stoneDark rounded-lg px-3 sm:px-4 py-2 font-body text-base sm:text-lg focus:outline-none focus:border-trimera-gold focus:bg-white transition-all text-trimera-textMain placeholder:text-trimera-textMain/40"
             />
             <button
               onClick={handleSend}
               disabled={isLoading}
-              className="bg-trimera-forest text-trimera-gold p-3 rounded-lg hover:bg-trimera-forestLight transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              aria-label="Enviar pergunta"
+              className="shrink-0 bg-trimera-forest text-trimera-gold p-3 rounded-lg hover:bg-trimera-forestLight transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Send className="w-5 h-5" />
             </button>
