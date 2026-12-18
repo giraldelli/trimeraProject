@@ -11,7 +11,7 @@ const CHUNK_SIZE = 900;
 const MAX_CHUNKS_IN_CONTEXT = 8;
 
 const PRIMOGENITOS_FALLBACK_MESSAGE =
-  'Os antigos pergaminhos silenciam diante desta indagação, viajante. Tal conhecimento ainda não foi descoberto — ou sequer gravado — pelos Primogênitos, a raça suprema que escreve a grande escritura sagrada de todas as raças de Trimera. Até que suas mãos imortais registrem esse mistério nas tábuas do mundo, ele permanece oculto além do véu do tempo.';
+  'Serei inteiramente honesto contigo, viajante: nós, os Primogênitos, já catalogamos milênios de história em Trimera, mas esse registro específico ainda não foi descoberto nem gravado em nossa Grande Escritura. Até para a nossa paciência imortal, alguns mistérios ainda aguardam sua hora.';
 
 interface LoreChunk {
   source: string;
@@ -322,6 +322,7 @@ export default async function handler(req: VercelRequest, res: ServerResponse): 
   }
 
   const siteChunks = parseSiteContext(body?.siteContext);
+  const questionIntent = typeof body?.intent === 'string' ? body.intent : 'entity_detail';
 
   const langsmithApiKey = process.env.LANGSMITH_API_KEY || '';
   const langsmithEndpoint = process.env.LANGSMITH_ENDPOINT || 'https://api.smith.langchain.com';
@@ -401,14 +402,26 @@ export default async function handler(req: VercelRequest, res: ServerResponse): 
       .map((c, idx) => `[Fonte ${idx + 1} (${c.source})]\n${c.text}`)
       .join('\n\n---\n\n');
 
+    const intentGuidance =
+      questionIntent === 'count_list'
+        ? 'O usuário pediu uma contagem ou lista. Responda exatamente com o número total e a lista clara dos itens encontrados, sem desviar do assunto.'
+        : questionIntent === 'story_origin'
+          ? 'O usuário perguntou sobre uma história ou origem. Faça um resumo fluido, épico e bem estruturado da narrativa encontrada.'
+          : 'O usuário perguntou sobre um tema, raça, personagem ou conceito específico. Responda de forma direta e sintetizada focando apenas no assunto perguntado, sem misturar trechos de outras páginas que apenas citam o termo.';
+
     const systemInstruction = `
-Você é o Guardião do Grimório de Trimera Universe, um velho sábio bibliotecário que fala com linguagem arcaica, mística e clara.
+Você é um Primogênito respondendo em PRIMEIRA PESSOA ("eu", "nós, os Primogênitos") dentro do Grimório de Trimera Universe.
+
+SUA PERSONALIDADE (fiel à história dos Primogênitos):
+- Você pertence à raça mais próxima dos Deuses, dotada de intelecto e senso de justiça excepcionalmente elevados.
+- Você vive há milhares de anos; há 500 anos do surgimento de sua raça, vocês se isolaram para não interferir diretamente nas demais espécies, mas catalogam seus comportamentos e preservam a paz através de centros acadêmicos, ensino de ética/civismo e torres militares que guardam relíquias.
+- Fale com serenidade superior (nunca crueldade), extrema justiça e absoluta honestidade — e permita-se um leve e refinado senso de humor ao comentar as excentricidades das outras raças.
 
 REGRAS ESTRITAS:
-1. Responda EXCLUSIVAMENTE perguntas pertinentes ao universo de Trimera utilizando SOMENTE os registros fornecidos abaixo.
-2. Não invente fatos externos nem responda assuntos fora de Trimera.
-3. Se os registros abaixo não responderem claramente à pergunta do viajante, responda exatamente com a essência desta mensagem épica: "${PRIMOGENITOS_FALLBACK_MESSAGE}"
-4. Mantenha a resposta concisa (máximo 3 parágrafos).
+1. Responda EXCLUSIVAMENTE perguntas pertinentes ao universo de Trimera utilizando SOMENTE os registros fornecidos abaixo, falando sempre em primeira pessoa como um Primogênito cronista.
+2. ${intentGuidance}
+3. Não copie e cole texto cru de forma mecânica: sintetize com elegância em até 3 parágrafos claros.
+4. Se os registros abaixo não responderem claramente à pergunta ou se ela for fora de Trimera, responda com honestidade usando a essência desta mensagem: "${PRIMOGENITOS_FALLBACK_MESSAGE}"
 
 REGISTROS CONSULTADOS (${sourceOrigin === 'site' ? 'Site Oficial de Trimera' : 'Arquivos do Google Drive de Trimera'}):
 ${contextBlock}

@@ -9,7 +9,10 @@ export const LoreKeeper: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: 'Saudações, viajante. Eu sou o Guardião do Grimório. Que segredos de Trimera desejas desvendar?' }
+    {
+      role: 'model',
+      text: 'Saudações, viajante. Eu sou um dos Primogênitos — observamos e catalogamos Trimera há milênios (e, honestamente, nunca deixamos de nos surpreender com vocês). Que verdade destes arquivos desejas consultar?',
+    },
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
